@@ -1,12 +1,15 @@
 from datetime import datetime
 
-from src.masks.get_mask_account import get_mask_account
-from src.masks.get_mask_card_number import get_mask_card_number
+from src.masks import get_mask_account, get_mask_card_number
 
 
 def mask_account_card(account_card_type: str) -> str:
     """Функция обработки информации как о картах, так и о счетах"""
     parts = account_card_type.split()
+
+    if len(parts) < 2:
+        return "Ошибка: некорретный формат ввода"
+
     title = " ".join(parts[:-1])
     number = parts[-1]
 
@@ -17,8 +20,9 @@ def mask_account_card(account_card_type: str) -> str:
 
 
 def get_date(date_string: str) -> str:
-    """Функция, преобразует ISO-формат даты в формат ДД.ММ.ГГГГ."""
-    dt = datetime.fromisoformat(date_string)
-    date_part = str(dt)[:10]
-    year, month, day = date_part.split("-")
-    return f"{day}.{month}.{year}"
+    """Функция преобразует ISO-формат даты в формат ДД.ММ.ГГГГ."""
+    try:
+        dt = datetime.fromisoformat(date_string)
+        return dt.strftime("%d.%m.%Y")
+    except ValueError:
+        return "Ошибка: некорректный формат даты"
