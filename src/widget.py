@@ -8,7 +8,7 @@ def mask_account_card(account_card_type: str) -> str:
     parts = account_card_type.split()
 
     if len(parts) < 2:
-        return "Ошибка: некорретный формат ввода"
+        return "Ошибка: некорректный формат ввода"
 
     title = " ".join(parts[:-1])
     number = parts[-1]
