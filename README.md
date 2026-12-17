@@ -71,3 +71,41 @@ Poetry — это инструмент для управления библио�
 4. **Фильтрация операций:** filter_by_state(data, 'CANCELED')
 
 5. **Сортировка по дате:** sort_by_date(data)
+
+## Генераторы
+
+Модуль `src.generators` содержит функции для работы с большими объемами транзакций через генераторы.
+
+### filter_by_currency
+Фильтрует транзакции по коду валюты и возвращает итератор.
+
+```python
+from src.generators import filter_by_currency
+
+usd_transactions = filter_by_currency(transactions, "USD")
+for transaction in usd_transactions:
+    print(transaction)
+```
+
+### transaction_descriptions
+Генератор описаний транзакций.
+
+```python
+from src.generators import transaction_descriptions
+
+for description in transaction_descriptions(transactions):
+    print(description)
+```
+
+### card_number_generator
+Генератор номеров карт в заданном диапазоне.
+
+```python
+from src.generators import card_number_generator
+
+for card in card_number_generator(1, 5):
+    print(card)
+# 0000 0000 0000 0001
+# 0000 0000 0000 0002
+# ...
+```
