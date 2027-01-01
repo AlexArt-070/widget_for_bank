@@ -13,7 +13,7 @@ def read_json_file(file_path: str | Path) -> list[dict[str, Any]]:
     try:
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError, json.JSONDecodeError:
         return []
 
     if not isinstance(data, list):

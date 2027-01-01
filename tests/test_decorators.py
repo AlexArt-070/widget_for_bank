@@ -41,6 +41,7 @@ def test_log_file(tmp_path):
 
 def test_log_error_with_kwargs(capsys):
     """Тест ошибки с именованными аргументами."""
+
     @log()
     def func(a, b):
         raise ValueError("test error")
@@ -63,6 +64,7 @@ def test_log_error_with_kwargs(capsys):
 )
 def test_log_parametrize(capsys, a, b, expected):
     """Параметризованный тест успешного выполнения."""
+
     @log()
     def add(x, y):
         return x + y
