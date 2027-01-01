@@ -109,3 +109,29 @@ for card in card_number_generator(1, 5):
 # 0000 0000 0000 0002
 # ...
 ```
+
+## Декоратор log
+
+Модуль `src.decorators` содержит декоратор `log` для логирования вызовов функций.
+
+### Использование
+
+```python
+from src.decorators import log
+
+@log(filename="mylog.txt")
+def my_function(x, y):
+    return x + y
+
+my_function(1, 2)  # В файл mylog.txt запишется: my_function ok
+```
+
+Если filename не указан, логи выводятся в консоль:
+
+```python
+@log()
+def divide(a, b):
+    return a / b
+
+divide(1, 0)  # В консоль: divide error: division by zero. Inputs: (1, 0), {}
+```
