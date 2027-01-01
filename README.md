@@ -135,3 +135,42 @@ def divide(a, b):
 
 divide(1, 0)  # В консоль: divide error: division by zero. Inputs: (1, 0), {}
 ```
+
+## Работа с JSON и конвертация валют
+
+### utils.read_json_file
+
+Читает JSON-файл и возвращает список словарей с транзакциями.
+
+```python
+from src.utils import read_json_file
+
+transactions = read_json_file("data/operations.json")
+```
+
+Если файл не найден, пустой или содержит не список — возвращает [].
+
+### external_api.convert_to_rub
+
+Конвертирует сумму транзакции в рубли. Для RUB возвращает сумму без запроса к API, для USD/EUR — обращается к apilayer API.
+
+```python
+from src.external_api import convert_to_rub
+
+transaction = {
+    "operationAmount": {
+        "amount": "100.00",
+        "currency": {"code": "USD"}
+    }
+}
+rub_amount = convert_to_rub(transaction)
+```
+
+### Настройка окружения
+
+Скопируйте .env.template в .env и укажите свой API-ключ:
+
+```python
+cp .env.template .env
+# затем отредактируйте .env, вписав EXCHANGE_API_KEY
+```

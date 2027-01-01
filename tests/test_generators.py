@@ -74,8 +74,6 @@ def test_filter_by_currency_empty(sample_transactions: list[dict]) -> None:
         ("EUR", 0),
     ],
 )
-
-
 def test_filter_by_currency_parametrize(
     sample_transactions: list[dict],
     currency_code: str,
